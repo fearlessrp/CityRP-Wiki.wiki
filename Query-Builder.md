@@ -52,3 +52,36 @@ You can either insert a table or specific key/value pair.
         :update(tbl)
 
 With the same signature as `insert` you can use either a table of key/value pair to update an existing row in the database.
+
+## Deleting
+
+    Query:new()
+        :table('players')
+        :where('steamid', 'STEAM_0:1:38576513')
+        :delete()
+
+## Getting data
+
+There are multiple ways to get data
+
+    Query:new()
+        :table('players')
+        :where('name', 'LIKE', '%Coded%')
+        :order('name', 'DESC')
+        :limit(10)
+        :get()
+
+You can use the `limit` method to limit the number of results that may be returned as result from the query. You can use the `get` method to start receiving the results. Method `get` will always return a table containing the results.
+
+To get the first result as object/class, use the `first` method. This will return and format the first result given from the query.
+
+To count the results given by the query, use the `count` method. This will return an integer.
+
+## Final notes
+
+Please refrain from hacking the query builder to gain the expected results. Please look into modifying the query builder instead to get the desired result.
+
+Good luck!
+
+Signed,
+CodeKnight
